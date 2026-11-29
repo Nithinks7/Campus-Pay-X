@@ -1,0 +1,6 @@
+{
+  "name": "Campus Pay-X - Rajeev Institute of Technology",
+  "description": "Student college fee management portal for Rajeev Institute of Technology featuring direct UPI payments, UTR verification, installment plans, and digital receipts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

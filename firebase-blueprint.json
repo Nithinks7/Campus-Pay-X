@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User account profile and role information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Auth UID" },
+        "email": { "type": "string", "format": "email", "description": "User email address" },
+        "displayName": { "type": "string", "description": "Display name" },
+        "role": { "type": "string", "enum": ["admin", "student"], "description": "Role in the portal" },
+        "usn": { "type": "string", "description": "Student USN if student" },
+        "createdAt": { "type": "string", "description": "Account creation timestamp" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student academic and profile record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Student ID or USN" },
+        "usn": { "type": "string", "description": "University Seat Number" },
+        "name": { "type": "string", "description": "Full student name" },
+        "email": { "type": "string", "format": "email", "description": "Student email" },
+        "phone": { "type": "string", "description": "Contact number" },
+        "branch": { "type": "string", "enum": ["AIML", "CSE", "ECE", "EEE", "Mechanical", "Civil"], "description": "Engineering branch" },
+        "semester": { "type": "string", "description": "Current semester (e.g. 1st to 8th)" },
+        "admissionYear": { "type": "string", "enum": ["2023", "2024", "2025", "2026"], "description": "Year of admission" },
+        "admissionType": { "type": "string", "enum": ["KCET", "COMEDK", "Management"], "description": "Quota / admission mode" },
+        "section": { "type": "string", "enum": ["A", "B", "C"], "description": "Class section" },
+        "gender": { "type": "string", "enum": ["Male", "Female", "Other"], "description": "Gender" },
+        "status": { "type": "string", "enum": ["Active", "Inactive", "Graduated"], "description": "Academic status" },
+        "totalFees": { "type": "number", "description": "Total fee amount in INR" },
+        "feesPaid": { "type": "number", "description": "Total fee paid in INR" },
+        "pendingFees": { "type": "number", "description": "Outstanding balance in INR" },
+        "dueDate": { "type": "string", "description": "Upcoming fee due date" },
+        "assignedPassword": { "type": "string", "description": "Default portal password set by admin" },
+        "updatedAt": { "type": "string", "description": "Last update timestamp" }
+      },
+      "required": ["usn", "name", "branch", "semester", "admissionYear", "admissionType", "status", "totalFees", "feesPaid", "pendingFees"]
+    },
+    "FeeStructure": {
+      "title": "FeeStructure",
+      "description": "Individual fee breakdown for a student",
+      "type": "object",
+      "properties": {
+        "studentUsn": { "type": "string", "description": "Target student USN" },
+        "tuitionFee": { "type": "number", "description": "Tuition fee" },
+        "examFee": { "type": "number", "description": "Examination fee" },
+        "universityFee": { "type": "number", "description": "VTU / University fee" },
+        "labFee": { "type": "number", "description": "Laboratory fee" },
+        "libraryFee": { "type": "number", "description": "Library and digital resource fee" },
+        "otherFee": { "type": "number", "description": "Campus facilities and development fee" },
+        "totalAmount": { "type": "number", "description": "Sum of all fees" },
+        "academicYear": { "type": "string", "description": "e.g. 2026-2027" },
+        "updatedAt": { "type": "string", "description": "Update timestamp" }
+      },
+      "required": ["studentUsn", "tuitionFee", "totalAmount"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Direct UPI fee payment transaction record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique transaction id" },
+        "studentUsn": { "type": "string", "description": "Student USN" },
+        "studentName": { "type": "string", "description": "Student name" },
+        "branch": { "type": "string", "description": "Branch" },
+        "semester": { "type": "string", "description": "Semester" },
+        "feeType": { "type": "string", "description": "Fee category or Installment" },
+        "installmentNumber": { "type": "number", "description": "Installment sequence if applicable" },
+        "amount": { "type": "number", "description": "Amount in INR" },
+        "upiId": { "type": "string", "description": "Recipient UPI ID (KUSHALSHETTY302@YBL)" },
+        "utrNumber": { "type": "string", "description": "12-digit UPI transaction reference" },
+        "status": { "type": "string", "enum": ["Payment Initiated", "UTR Submitted", "Pending Verification", "Verified", "Rejected", "Failed"], "description": "Verification status" },
+        "createdAt": { "type": "string", "description": "Initiation timestamp" },
+        "verifiedAt": { "type": "string", "description": "Admin verification timestamp" },
+        "verifiedBy": { "type": "string", "description": "Admin email or ID" },
+        "adminRemarks": { "type": "string", "description": "Remarks added during verification" },
+        "receiptId": { "type": "string", "description": "Associated receipt number if verified" }
+      },
+      "required": ["studentUsn", "amount", "status", "createdAt"]
+    },
+    "InstallmentRequest": {
+      "title": "InstallmentRequest",
+      "description": "Student request for installment payment scheme",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Request ID" },
+        "studentUsn": { "type": "string", "description": "Student USN" },
+        "studentName": { "type": "string", "description": "Student name" },
+        "totalFee": { "type": "number", "description": "Total fee amount" },
+        "numberOfInstallments": { "type": "number", "enum": [2, 3, 4], "description": "Requested installments count" },
+        "reason": { "type": "string", "description": "Reason for installment request" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"], "description": "Approval status" },
+        "requestedAt": { "type": "string", "description": "Request timestamp" },
+        "reviewedAt": { "type": "string", "description": "Admin review timestamp" },
+        "adminRemarks": { "type": "string", "description": "Review remarks" }
+      },
+      "required": ["studentUsn", "totalFee", "numberOfInstallments", "status", "requestedAt"]
+    },
+    "InstallmentPlan": {
+      "title": "InstallmentPlan",
+      "description": "Approved installment schedule for a student",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Plan ID" },
+        "studentUsn": { "type": "string", "description": "Student USN" },
+        "totalAmount": { "type": "number", "description": "Total amount distributed" },
+        "installmentsCount": { "type": "number", "description": "Number of installments" },
+        "schedule": { "type": "string", "description": "JSON string of installment items" },
+        "status": { "type": "string", "enum": ["Active", "Completed"], "description": "Plan status" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" }
+      },
+      "required": ["studentUsn", "totalAmount", "installmentsCount", "status"]
+    },
+    "Receipt": {
+      "title": "Receipt",
+      "description": "Official college fee digital receipt",
+      "type": "object",
+      "properties": {
+        "receiptNo": { "type": "string", "description": "Formatted receipt number RIT-PAYX-YYYY-XXXX" },
+        "paymentId": { "type": "string", "description": "Associated payment ID" },
+        "studentUsn": { "type": "string", "description": "Student USN" },
+        "studentName": { "type": "string", "description": "Student name" },
+        "branch": { "type": "string", "description": "Branch" },
+        "semester": { "type": "string", "description": "Semester" },
+        "amountPaid": { "type": "number", "description": "Amount paid" },
+        "feeType": { "type": "string", "description": "Fee type" },
+        "paymentMethod": { "type": "string", "description": "UPI (KUSHALSHETTY302@YBL)" },
+        "utrNumber": { "type": "string", "description": "Verified UTR number" },
+        "remainingBalance": { "type": "number", "description": "Remaining student balance" },
+        "paymentDate": { "type": "string", "description": "Date and time of payment" },
+        "verifiedBy": { "type": "string", "description": "Verifying officer" },
+        "status": { "type": "string", "description": "Verified" }
+      },
+      "required": ["receiptNo", "paymentId", "studentUsn", "amountPaid", "utrNumber", "paymentDate"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and roles"
+    },
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "College student records and fee summaries"
+    },
+    "/feeStructures/{structureId}": {
+      "schema": "FeeStructure",
+      "description": "Individual fee breakdowns for students"
+    },
+    "/payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Payment records and UTR submission tracking"
+    },
+    "/installmentRequests/{requestId}": {
+      "schema": "InstallmentRequest",
+      "description": "Student installment requests"
+    },
+    "/installmentPlans/{planId}": {
+      "schema": "InstallmentPlan",
+      "description": "Approved student installment payment schedules"
+    },
+    "/receipts/{receiptId}": {
+      "schema": "Receipt",
+      "description": "Official college fee digital receipts"
+    },
+    "/admins/{adminId}": {
+      "schema": "User",
+      "description": "Authorized administrator lookup"
+    }
+  }
+}
